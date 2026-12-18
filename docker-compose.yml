@@ -1,0 +1,17 @@
+services:
+  vaerie-site:
+    build: .
+    container_name: creeds-site
+    restart: unless-stopped
+    ports:
+      - "${HOST_PORT:-8080}:3000"
+    environment:
+      TWITCH_CLIENT_ID: ${TWITCH_CLIENT_ID}
+      TWITCH_CLIENT_SECRET: ${TWITCH_CLIENT_SECRET}
+      TWITCH_CHANNEL: ${TWITCH_CHANNEL:-creedx888}
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true

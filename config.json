@@ -1,0 +1,71 @@
+{
+  "discordInvite": "CREED",
+  "stats": [
+    {
+      "value": "999K",
+      "label": "twitch followers"
+    },
+    {
+      "value": "27209402",
+      "label": "discord members"
+    },
+    {
+      "value": "987491K",
+      "label": "follower reach"
+    }
+  ],
+  "main": [
+    {
+      "name": "Twitch",
+      "handle": "twitch.tv/creedx888",
+      "count": "7.4K",
+      "url": "https://twitch.tv/creedx888",
+      "icon": "twitch"
+    },
+    {
+      "name": "Instagram",
+      "handle": "@creedx888",
+      "count": "5.6K",
+      "url": "https://www.instagram.com/creedx888",
+      "icon": "instagram"
+    },
+    {
+      "name": "Discord",
+      "handle": "discord.gg/CREEDx888",
+      "count": "940",
+      "url": "https://discord.gg/Bd6QrDbKZ",
+      "icon": "discord"
+    }
+  ],
+  "elsewhere": [
+    {
+      "name": "TikTok",
+      "handle": "@creedx888",
+      "count": "3.9K",
+      "url": "https://www.tiktok.com/@creedx888",
+      "icon": "tiktok"
+    },
+    {
+      "name": "Twitter",
+      "handle": "@creedx888",
+      "count": "1.3K",
+      "url": "https://x.com/creedx888",
+      "icon": "x"
+    },
+    {
+      "name": "YouTube",
+      "handle": "@creedx888",
+      "count": "1.9K",
+      "url": "https://www.youtube.com/@creedx888",
+      "icon": "youtube"
+    },
+    {
+      "name": "Stream Instagram",
+      "handle": "@creedx888",
+      "count": "283",
+      "url": "https://www.instagram.com/creedx888",
+      "icon": "instagram"
+    }
+  ],
+  "email": "creedx888@gmail.com"
+}
