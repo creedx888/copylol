@@ -11,3 +11,9 @@ services:
       TWITCH_CHANNEL: ${TWITCH_CHANNEL:-creedx888}
       DISCORD_INVITE: ${DISCORD_INVITE:-}
       CONTACT_EMAIL: ${CONTACT_EMAIL:-}
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true
