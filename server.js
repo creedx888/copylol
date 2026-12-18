@@ -11,6 +11,7 @@ const {
   TWITCH_CLIENT_ID,
   TWITCH_CLIENT_SECRET,
   TWITCH_CHANNEL = 'creedx888',
+  DISCORD_INVITE, CONTACT_EMAIL,
 } = process.env;
 
 const TYPES = {
@@ -80,12 +81,20 @@ const fmt = (n) => (n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1).replac
 
 async function getConfig() {
   const cfg = JSON.parse(await readFile(path.join(dir, 'config.json'), 'utf8'));
+  // env overrides
+  if (DISCORD_INVITE) cfg.discordInvite = DISCORD_INVITE;
+  if (CONTACT_EMAIL) cfg.email = CONTACT_EMAIL;
+  cfg.channel = TWITCH_CHANNEL;
+  const all = [...cfg.main, ...cfg.elsewhere];
+  for (const l of all) {
+    if (l.icon === 'twitch') { l.url = `https://twitch.tv/${TWITCH_CHANNEL}`; l.handle = `twitch.tv/${TWITCH_CHANNEL}`; }
+    if (l.icon === 'discord' && cfg.discordInvite) { l.url = `https://discord.gg/${cfg.discordInvite}`; l.handle = `discord.gg/${cfg.discordInvite}`; }
+  }
   const n = await discordCount(cfg.discordInvite);
   if (n) {
-    for (const l of [...cfg.main, ...cfg.elsewhere]) if (l.name === 'Discord') l.count = fmt(n);
+    for (const l of all) if (l.icon === 'discord') l.count = fmt(n);
     const s = cfg.stats.find((x) => x.label === 'discord members'); if (s) s.value = fmt(n);
   }
-  cfg.channel = TWITCH_CHANNEL;
   return cfg;
 }
 
@@ -93,6 +102,8 @@ const json = (res, obj, code = 200) => {
   res.writeHead(code, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
   res.end(JSON.stringify(obj));
 };
+
+if (!TWITCH_CLIENT_ID || !TWITCH_CLIENT_SECRET) console.warn('WARNING: TWITCH_CLIENT_ID / TWITCH_CLIENT_SECRET not set — live status will show "unavailable".');
 
 http.createServer(async (req, res) => {
   try {
@@ -111,4 +122,4 @@ http.createServer(async (req, res) => {
     if (e.code === 'ENOENT') { res.writeHead(404); return res.end('not found'); }
     console.error(e); json(res, { error: 'server_error' }, 500);
   }
-}).listen(PORT, () => console.log(`CREED-site on :${PORT} (channel: ${TWITCH_CHANNEL})`));
+}).listen(PORT, () => console.log(`creed-site on :${PORT} (channel: ${TWITCH_CHANNEL})`));

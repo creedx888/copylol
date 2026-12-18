@@ -1,7 +1,7 @@
 services:
-  vaerie-site:
+  creed-site:
     build: .
-    container_name: creeds-site
+    container_name: creed-site
     restart: unless-stopped
     ports:
       - "${HOST_PORT:-8080}:3000"
@@ -9,9 +9,5 @@ services:
       TWITCH_CLIENT_ID: ${TWITCH_CLIENT_ID}
       TWITCH_CLIENT_SECRET: ${TWITCH_CLIENT_SECRET}
       TWITCH_CHANNEL: ${TWITCH_CHANNEL:-creedx888}
-    networks:
-      - proxy
-
-networks:
-  proxy:
-    external: true
+      DISCORD_INVITE: ${DISCORD_INVITE:-}
+      CONTACT_EMAIL: ${CONTACT_EMAIL:-}

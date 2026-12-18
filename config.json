@@ -1,71 +1,22 @@
 {
-  "discordInvite": "CREED",
+  "name": "CREED",
+  "avatar": "avatar.svg",
+  "discordInvite": "creedx888",
+  "email": "creed@example.com",
   "stats": [
-    {
-      "value": "999K",
-      "label": "twitch followers"
-    },
-    {
-      "value": "27209402",
-      "label": "discord members"
-    },
-    {
-      "value": "987491K",
-      "label": "follower reach"
-    }
+    { "value": "0", "label": "twitch followers" },
+    { "value": "0", "label": "discord members" },
+    { "value": "0", "label": "follower reach" }
   ],
   "main": [
-    {
-      "name": "Twitch",
-      "handle": "twitch.tv/creedx888",
-      "count": "7.4K",
-      "url": "https://twitch.tv/creedx888",
-      "icon": "twitch"
-    },
-    {
-      "name": "Instagram",
-      "handle": "@creedx888",
-      "count": "5.6K",
-      "url": "https://www.instagram.com/creedx888",
-      "icon": "instagram"
-    },
-    {
-      "name": "Discord",
-      "handle": "discord.gg/CREEDx888",
-      "count": "940",
-      "url": "https://discord.gg/Bd6QrDbKZ",
-      "icon": "discord"
-    }
+    { "name": "twitch", "icon": "twitch", "handle": "twitch.tv/creedx888", "count": "0", "url": "https://twitch.tv/creedx888" },
+    { "name": "instagram", "icon": "instagram", "handle": "@creedx888", "count": "0", "url": "https://www.instagram.com/creedx888" },
+    { "name": "discord", "icon": "discord", "handle": "discord.gg/creedx888", "count": "0", "url": "https://discord.gg/creedx888" }
   ],
   "elsewhere": [
-    {
-      "name": "TikTok",
-      "handle": "@creedx888",
-      "count": "3.9K",
-      "url": "https://www.tiktok.com/@creedx888",
-      "icon": "tiktok"
-    },
-    {
-      "name": "Twitter",
-      "handle": "@creedx888",
-      "count": "1.3K",
-      "url": "https://x.com/creedx888",
-      "icon": "x"
-    },
-    {
-      "name": "YouTube",
-      "handle": "@creedx888",
-      "count": "1.9K",
-      "url": "https://www.youtube.com/@creedx888",
-      "icon": "youtube"
-    },
-    {
-      "name": "Stream Instagram",
-      "handle": "@creedx888",
-      "count": "283",
-      "url": "https://www.instagram.com/creedx888",
-      "icon": "instagram"
-    }
-  ],
-  "email": "creedx888@gmail.com"
+    { "name": "tiktok", "icon": "tiktok", "handle": "@creedx888", "count": "0", "url": "https://www.tiktok.com/@creedx888" },
+    { "name": "twitter", "icon": "x", "handle": "@creedx888", "count": "0", "url": "https://x.com/creedx888" },
+    { "name": "youtube", "icon": "youtube", "handle": "@creedx888", "count": "0", "url": "https://www.youtube.com/@creedx888" },
+    { "name": "stream instagram", "icon": "instagram", "handle": "@creedx888", "count": "0", "url": "https://www.instagram.com/creedx888" }
+  ]
 }

@@ -3,63 +3,79 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#2b180f">
-<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1d120d">
 <meta name="description" content="CREED — links, socials and live stream status">
 <title>CREED</title>
+<link rel="icon" href="avatar.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='dark'}</script>
 </head>
 <body id="top">
-<main class="desk">
-  <section class="win" id="w-main">
-    <header class="bar"><span>CREED.exe</span><span class="ctl"><button data-min aria-label="minimize">–</button><button data-close aria-label="close">×</button></span></header>
-    <div class="body hero">
-      <h1>CREED</h1>
-      <p class="pill" id="pill" data-state="loading"><i></i><span id="pill-text">checking status…</span></p>
-      <ul class="stats" id="stats"></ul>
-    </div>
-  </section>
+<aside class="icons" id="icons" aria-label="desktop shortcuts"></aside>
 
-  <div class="cols">
-    <section class="win">
+<main class="desk">
+  <div class="col">
+    <section class="win" id="w-main" data-title="creed.exe">
+      <header class="bar"><span>creed.exe</span><span class="ctl"><button data-min aria-label="minimize">–</button><button data-close aria-label="close">×</button></span></header>
+      <div class="body">
+        <div class="hero">
+          <img id="avatar" class="avatar" alt="" width="60" height="60">
+          <div>
+            <h1 id="name">CREED</h1>
+            <p class="pill" id="pill" data-state="loading"><i></i><span id="pill-text">checking status…</span></p>
+          </div>
+        </div>
+        <ul class="stats" id="stats"></ul>
+        <div class="mail">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5.500" width="17" height="13" rx="3"/><path d="M4.500 8l7.500 5 7.500-5"/></svg>
+          <div><small>business enquiries</small><a id="mail" href="#"></a></div>
+          <button class="sq" id="copy" aria-label="copy email"></button>
+        </div>
+      </div>
+    </section>
+    <section class="win" id="w-links" data-title="main links">
       <header class="bar"><span>main links</span><span class="ctl"><button data-min aria-label="minimize">–</button><button data-close aria-label="close">×</button></span></header>
       <ul class="body links" id="main"></ul>
     </section>
-    <section class="win">
+  </div>
+
+  <div class="col">
+    <section class="win" id="w-twitch" data-title="twitch.exe">
+      <header class="bar"><span>twitch.exe</span><span class="ctl"><button data-min aria-label="minimize">–</button><button data-close aria-label="close">×</button></span></header>
+      <div class="body">
+        <div class="tw-head"><p class="pill sm" id="tw-pill" data-state="loading"><i></i><span id="tw-text">checking…</span></p><span id="tw-handle"></span></div>
+        <div class="player"><div id="player"></div></div>
+        <a class="pill btn" id="watch" href="#" target="_blank" rel="noopener">watch on twitch</a>
+      </div>
+    </section>
+    <section class="win" id="w-else" data-title="elsewhere">
       <header class="bar"><span>elsewhere</span><span class="ctl"><button data-min aria-label="minimize">–</button><button data-close aria-label="close">×</button></span></header>
       <ul class="body links" id="elsewhere"></ul>
     </section>
   </div>
-
-  <section class="win">
-    <header class="bar"><span>twitch.exe</span><span class="ctl"><button data-min aria-label="minimize">–</button><button data-close aria-label="close">×</button></span></header>
-    <div class="body">
-      <p class="pill sm" id="tw-pill" data-state="loading"><i></i><span id="tw-text">checking…</span></p>
-      <div class="player"><iframe id="player" title="twitch player" allowfullscreen></iframe></div>
-      <a class="pill btn" id="watch" href="#" target="_blank" rel="noopener">watch on twitch</a>
-    </div>
-  </section>
-
-  <footer class="foot">
-    <p>business enquiries <a id="mail" href="#"></a> <button class="pill sm" id="copy">copy</button></p>
-    <p>© <span id="yr"></span> CREED</p>
-  </footer>
 </main>
+<p class="copy">© <span id="yr"></span> <span id="name2">CREED</span></p>
 
 <div class="modal" id="modal" hidden>
   <div class="win small" role="alertdialog" aria-labelledby="m-t">
-    <header class="bar"><span>CREED.exe</span></header>
+    <header class="bar"><span>creed.exe</span></header>
     <div class="body"><p id="m-t">nope, this window is staying open</p><button class="pill btn" id="ok">ok</button></div>
   </div>
 </div>
 
-<nav class="task">
-  <a href="#top" class="pill start">CREED</a>
-  <div class="clock" aria-live="off"><b id="time">--:--</b><span id="date"></span></div>
+<nav class="task" aria-label="taskbar">
+  <a href="#top" class="tbtn start"><img id="avatar2" alt="" width="22" height="22"><b id="start-name">CREED</b></a>
+  <div class="tasks" id="tasks"></div>
+  <div class="tray">
+    <button class="tray-btn" id="vol" aria-label="toggle stream sound"></button>
+    <button class="tray-btn" id="theme" aria-label="toggle theme"></button>
+    <div class="clock"><b id="time">--:--</b><span id="date"></span></div>
+  </div>
 </nav>
+<script src="https://player.twitch.tv/js/embed/v1.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
